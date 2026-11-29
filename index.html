@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Local Estilo WhatsApp</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- BARRA LATERAL: CONTACTOS Y USUARIOS -->
+    <aside>
+        <div class="aside-header">
+            <h2>💬 Mi Usuario</h2>
+            <div class="profile-setup">
+                <div class="my-avatar-wrapper" id="avatar-btn" title="Cambiar foto de perfil">
+                    <img id="my-avatar-preview" src="" alt="Avatar" style="display: none;" />
+                    <span id="my-avatar-initial">U</span>
+                    <div class="avatar-overlay">📷</div>
+                </div>
+                <input type="file" id="avatar-input" accept="image/*" style="display: none;" />
+                <input type="text" id="username-input" placeholder="Tu nombre..." autocomplete="off" />
+            </div>
+        </div>
+        <div class="aside-title">
+            Contactos en red
+        </div>
+        <div class="users-list" id="users-container">
+            <div class="user-item active" data-id="global" data-name="Chat General">
+                <div class="user-avatar">🌐</div>
+                <div>
+                    <div style="font-weight: 500;">Chat General</div>
+                    <div style="font-size: 0.7rem; color: #94a3b8;">Visible para todos</div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ÁREA PRINCIPAL DE CHAT -->
+    <div class="chat-area">
+        <header>
+            <h1 id="chat-title">Chat General</h1>
+            <div id="status-indicator" style="font-size: 0.75rem; color: #34d399;">● Conectado</div>
+        </header>
+
+        <main id="chat-container">
+            <!-- Los mensajes se cargarán dinámicamente -->
+        </main>
+
+        <footer>
+            <!-- Selector flotante de Emojis -->
+            <div id="emoji-picker">
+                <span>😀</span><span>😂</span><span>😍</span><span>😎</span><span>👍</span>
+                <span>🔥</span><span>🎉</span><span>❤️</span><span>✨</span><span>🚀</span>
+                <span>🙏</span><span>💪</span><span>👇</span><span>💡</span><span>⚠️</span>
+            </div>
+
+            <form id="chat-form">
+                <button type="button" class="action-btn" id="emoji-btn" title="Emojis">😊</button>
+                <button type="button" class="action-btn" id="image-btn" title="Enviar Imagen">📷</button>
+                <input type="file" id="image-input" accept="image/*" style="display: none;" />
+                
+                <button type="button" class="action-btn" id="mic-btn" title="Grabar Audio">🎤</button>
+                <span id="recording-status" class="recording-indicator" style="display:none;">Grabando...</span>
+
+                <input type="text" id="message-input" placeholder="Escribe un mensaje..." autocomplete="off" />
+                <button type="submit">Enviar</button>
+            </form>
+        </footer>
+    </div>
+
+    <!-- Cliente Socket.io provisto por el servidor -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
